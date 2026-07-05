@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MP4 to MP3 Converter Pro</title>
+    <link rel="manifest" href="data:application/json,{}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #f1f1f1;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            border-radius: 10px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f0f0f, #1a0a0a);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #272727;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo .pro-badge {
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            -webkit-text-fill-color: #fff;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .header-right .icon-btn {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .header-right .icon-btn:hover {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .premium-status {
+            font-size: 11px;
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .premium-status.active {
+            display: inline-block;
+        }
+
+        .clock-container {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border: 1px solid #272727;
+            border-radius: 16px;
+            padding: 12px 24px;
+            margin: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .digital-clock {
+            font-family: 'Courier New', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.2);
+        }
+
+        .clock-date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .clock-date span {
+            color: #aaa;
+        }
+
+        .main-content {
+            padding: 0 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .upload-area {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 2px dashed #303030;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #ff0033;
+            background: #1a0a0a;
+            transform: scale(1.01);
+        }
+
+        .upload-area i {
+            font-size: 56px;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .upload-area h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .upload-area p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .upload-area .supported-formats {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .upload-area .supported-formats span {
+            background: #1a1a1a;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #888;
+            border: 1px solid #272727;
+        }
+
+        /* BOTÃO DE IMPORTAR VISÍVEL */
+        .upload-btn {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            border: none;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.4);
+        }
+
+        .upload-btn i {
+            font-size: 20px;
+            -webkit-text-fill-color: #fff;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .config-section {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid #272727;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .config-section h4 {
+            color: #aaa;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .config-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .config-group label {
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .config-group select,
+        .config-group input {
+            background: #0a0a0a;
+            border: 1px solid #272727;
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+            width: 100%;
+        }
+
+        .config-group select:focus,
+        .config-group input:focus {
+            border-color: #ff0033;
+        }
+
+        .config-group select option {
+            background: #1a1a1a;
+        }
+
+        .config-group input[type="range"] {
+            -webkit-appearance: none;
+            height: 4px;
+            background: #272727;
+            border-radius: 4px;
+            padding: 0;
+        }
+
+        .config-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .config-group input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .bitrate-value {
+            color: #ff6600;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .convert-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .convert-btn:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(255, 0, 51, 0.3);
+        }
+
+        .convert-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .convert-btn .badge-premium {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .file-list {
+            margin-bottom: 24px;
+        }
+
+        .file-item {
+            background: #1a1a1a;
+            border: 1px solid #272727;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .file-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-item .file-info i {
+            font-size: 24px;
+            color: #ff0033;
+        }
+
+        .file-item .file-info .file-name {
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-item .file-info .file-size {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .file-item .file-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-item .file-actions button {
+            background: transparent;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .file-item .file-actions button:hover {
+            color: #fff;
+            background: #272727;
+        }
+
+        .file-item .file-actions .remove-btn:hover {
+            color: #ff0033;
+        }
+
+        .file-item .status-badge {
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .file-item .status-badge.pending {
+            background: #1a1a1a;
+            color: #888;
+            border: 1px solid #272727;
+        }
+
+        .file-item .status-badge.converting {
+            background: #ff6600;
+            color: #fff;
+            animation: pulse 0.8s infinite;
+        }
+
+        .file-item .status-badge.done {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .file-item .status-badge.error {
+            background: #ff0033;
+            color: #fff;
+        }
+
+        .file-item .progress-mini {
+            width: 80px;
+            height: 4px;
+            background: #272727;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .file-item .progress-mini .progress-fill-mini {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff0033, #ff6600);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .progress-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 6px;
+            background: #272727;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff0033, #ff6600);
+            border-radius: 6px;
+            transition: width 0.3s;
+        }
+
+        .progress-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #666;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .result-item {
+            background: #1a1a1a;
+            border: 1px solid #272727;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .result-item .result-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .result-item .result-info i {
+            font-size: 24px;
+            color: #4caf50;
+        }
+
+        .result-item .result-info .result-name {
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-item .result-info .result-size {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .result-item .download-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            border: none;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-item .download-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .ffmpeg-status {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #272727;
+        }
+
+        .ffmpeg-status .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff6600;
+            animation: pulse 1s infinite;
+        }
+
+        .ffmpeg-status .status-dot.loaded {
+            background: #4caf50;
+            animation: none;
+        }
+
+        .ffmpeg-status .status-dot.error {
+            background: #ff0033;
+            animation: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #444;
+            font-size: 12px;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 20px;
+        }
+
+        .footer a {
+            color: #ff6600;
+            text-decoration: none;
+        }
+
+        .premium-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+        }
+
+        .premium-modal.open {
+            display: flex;
+        }
+
+        .premium-modal-content {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid #303030;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .premium-modal-content .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .premium-modal-content .close-modal:hover {
+            color: #fff;
+        }
+
+        .premium-modal-content .premium-icon {
+            font-size: 64px;
+            color: #ffcc00;
+            margin-bottom: 16px;
+        }
+
+        .premium-modal-content h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .premium-modal-content p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .premium-features {
+            text-align: left;
+            margin: 16px 0 24px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .premium-features li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .premium-features li i {
+            color: #ffcc00;
+            width: 20px;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(255, 0, 51, 0.4);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            padding: 14px 20px;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 14px;
+            z-index: 2000;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 20px;
+        }
+
+        .toast.success i {
+            color: #4caf50;
+        }
+        .toast.error i {
+            color: #ff0033;
+        }
+        .toast.info i {
+            color: #1a73e8;
+        }
+
+        .file-counter {
+            color: #888;
+            font-size: 14px;
+            margin-left: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                padding: 12px 16px;
+            }
+            .logo {
+                font-size: 17px;
+            }
+            .logo i {
+                font-size: 22px;
+            }
+            .digital-clock {
+                font-size: 24px;
+            }
+            .clock-container {
+                padding: 10px 16px;
+                margin: 12px 12px;
+            }
+            .main-content {
+                padding: 0 12px 12px;
+            }
+            .config-grid {
+                grid-template-columns: 1fr;
+            }
+            .upload-area {
+                padding: 30px 16px;
+            }
+            .upload-area i {
+                font-size: 40px;
+            }
+            .upload-area h3 {
+                font-size: 17px;
+            }
+            .file-item {
+                flex-wrap: wrap;
+            }
+            .file-item .file-info {
+                min-width: 100%;
+            }
+            .file-item .file-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            .result-item {
+                flex-wrap: wrap;
+            }
+            .result-item .result-info {
+                min-width: 100%;
+            }
+            .premium-modal-content {
+                padding: 28px 20px;
+            }
+            .toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+            .upload-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <span>MP3<span style="color:#ff6600;">Pro</span></span>
+                <span class="pro-badge">PREMIUM</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="premium-status" id="premiumStatus"><i class="fas fa-crown"></i> Premium</span>
+            <button class="icon-btn" id="premiumBtn" title="Premium">
+                <i class="fas fa-crown"></i>
+            </button>
+            <button class="icon-btn" id="clearAllBtn" title="Limpar tudo">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="clock-container">
+        <div class="digital-clock" id="digitalClock">00:00:00</div>
+        <div class="clock-date">
+            <span id="clockDate">00/00/0000</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="ffmpeg-status" id="ffmpegStatus">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="ffmpegStatusText">Carregando FFmpeg...</span>
+        </div>
+
+        <!-- ===== ÁREA DE UPLOAD COM BOTÃO VISÍVEL ===== -->
+        <div class="upload-area" id="uploadArea">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Arraste seus arquivos MP4 aqui</h3>
+            <p>ou clique no botão abaixo para selecionar</p>
+            <div class="supported-formats">
+                <span>MP4</span>
+                <span>AVI</span>
+                <span>MOV</span>
+                <span>WMV</span>
+                <span>FLV</span>
+                <span>MKV</span>
+            </div>
+            <!-- BOTÃO DE IMPORTAR VISÍVEL E FUNCIONAL -->
+            <button class="upload-btn" id="uploadBtn">
+                <i class="fas fa-folder-open"></i>
+                Escolher Arquivos
+            </button>
+            <input type="file" id="fileInput" accept="video/*" multiple />
+        </div>
+
+        <div class="file-list" id="fileList">
+            <div style="text-align:center;color:#444;padding:20px;">
+                <i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:8px;"></i>
+                Nenhum arquivo selecionado
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h4><i class="fas fa-sliders-h"></i> Configurações de Conversão</h4>
+            <div class="config-grid">
+                <div class="config-group">
+                    <label>🎵 Canal de Áudio</label>
+                    <select id="audioChannel">
+                        <option value="stereo">Estéreo</option>
+                        <option value="mono">Mono</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label>📊 Taxa de Bits (kbps)</label>
+                    <select id="bitrate">
+                        <option value="32">32 kbps</option>
+                        <option value="64">64 kbps</option>
+                        <option value="96">96 kbps</option>
+                        <option value="128" selected>128 kbps</option>
+                        <option value="192">192 kbps</option>
+                        <option value="256">256 kbps</option>
+                        <option value="320">320 kbps</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label>📁 Taxa de Amostragem</label>
+                    <select id="sampleRate">
+                        <option value="22050">22.05 kHz</option>
+                        <option value="44100" selected>44.1 kHz</option>
+                        <option value="48000">48 kHz</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label>🔊 Volume (dB)</label>
+                    <input type="range" id="volume" min="0" max="200" value="100" />
+                    <span class="bitrate-value" id="volumeValue">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="convert-btn" id="convertBtn">
+            <i class="fas fa-exchange-alt"></i>
+            Converter para MP3
+            <span class="badge-premium">🔒 Premium</span>
+        </button>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-header">
+                <span id="progressFile">Preparando...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-details">
+                <span id="progressCurrent">0</span>
+                <span id="progressTotal">0 arquivos</span>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <h4 style="color:#aaa;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">
+                <i class="fas fa-check-circle" style="color:#4caf50;"></i> Arquivos Convertidos
+            </h4>
+            <div id="resultsList"></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>MP3 Pro Converter v3.0 • Conversão REAL com FFmpeg</p>
+        <p style="margin-top:4px;color:#333;">Feito com <i class="fas fa-heart" style="color:#ff0033;"></i></p>
+    </div>
+
+    <div class="premium-modal" id="premiumModal">
+        <div class="premium-modal-content">
+            <button class="close-modal" id="closePremiumModal"><i class="fas fa-times"></i></button>
+            <div class="premium-icon"><i class="fas fa-crown"></i></div>
+            <h2>Desbloqueie o Premium</h2>
+            <p>Converta seus arquivos com todos os recursos profissionais</p>
+            <ul class="premium-features">
+                <li><i class="fas fa-check-circle"></i> Conversão em lote (arquivos ilimitados)</li>
+                <li><i class="fas fa-check-circle"></i> Taxa de bits até 320 kbps</li>
+                <li><i class="fas fa-check-circle"></i> Canal Mono e Estéreo</li>
+                <li><i class="fas fa-check-circle"></i> Suporte a todos os formatos de vídeo</li>
+                <li><i class="fas fa-check-circle"></i> Conversão ultra-rápida</li>
+                <li><i class="fas fa-check-circle"></i> Sem limites de uso</li>
+            </ul>
+            <button class="btn-premium" id="activatePremiumBtn">
+                <i class="fas fa-crown"></i> Ativar Premium Agora
+            </button>
+            <p style="margin-top:12px;font-size:12px;color:#555;">7 dias de teste grátis • Cancele quando quiser</p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Ação realizada!</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.6/dist/ffmpeg.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/util.min.js">
+    </script>
+
+    <script>
+        const { createFFmpeg, fetchFile } = FFmpeg;
+        const { toBlobURL } = FFmpegUtil;
+
+        let isPremium = false;
+        let files = [];
+        let convertedFiles = [];
+        let isConverting = false;
+        let ffmpeg = null;
+        let ffmpegLoaded = false;
+
+        // ===== REFERÊNCIAS =====
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileList = document.getElementById('fileList');
+        const convertBtn = document.getElementById('convertBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressFile = document.getElementById('progressFile');
+        const progressCurrent = document.getElementById('progressCurrent');
+        const progressTotal = document.getElementById('progressTotal');
+        const resultsSection = document.getElementById('resultsSection');
+        const resultsList = document.getElementById('resultsList');
+        const premiumModal = document.getElementById('premiumModal');
+        const premiumBtn = document.getElementById('premiumBtn');
+        const closePremiumModal = document.getElementById('closePremiumModal');
+        const activatePremiumBtn = document.getElementById('activatePremiumBtn');
+        const premiumStatus = document.getElementById('premiumStatus');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const digitalClock = document.getElementById('digitalClock');
+        const clockDate = document.getElementById('clockDate');
+        const volumeRange = document.getElementById('volume');
+        const volumeValue = document.getElementById('volumeValue');
+        const ffmpegStatusText = document.getElementById('ffmpegStatusText');
+        const statusDot = document.getElementById('statusDot');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+
+        // =============================================
+        // RELÓGIO
+        // =============================================
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            digitalClock.textContent = `${hours}:${minutes}:${seconds}`;
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const days = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            clockDate.textContent = `${days[now.getDay()]}, ${day}/${month}/${year}`;
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // =============================================
+        // VOLUME
+        // =============================================
+        volumeRange.addEventListener('input', () => {
+            volumeValue.textContent = volumeRange.value + '%';
+        });
+
+        // =============================================
+        // CARREGAR FFMPEG
+        // =============================================
+        async function loadFFmpeg() {
+            try {
+                ffmpegStatusText.textContent = 'Carregando FFmpeg...';
+                statusDot.className = 'status-dot';
+                const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+                ffmpeg = createFFmpeg({
+                    corePath: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+                    log: true,
+                    progress: ({ ratio }) => {}
+                });
+                await ffmpeg.load();
+                ffmpegLoaded = true;
+                ffmpegStatusText.textContent = 'FFmpeg carregado com sucesso! ✅';
+                statusDot.className = 'status-dot loaded';
+                showToast('✅ FFmpeg carregado! Pronto para converter.', 'success');
+            } catch (error) {
+                console.error('Erro ao carregar FFmpeg:', error);
+                ffmpegStatusText.textContent = '❌ Erro ao carregar FFmpeg. Recarregue a página.';
+                statusDot.className = 'status-dot error';
+                showToast('❌ Erro ao carregar FFmpeg. Tente recarregar.', 'error');
+            }
+        }
+
+        // =============================================
+        // UPLOAD DE ARQUIVOS - CORRIGIDO!
+        // =============================================
+        // Botão de upload - FUNCIONAL
+        uploadBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+        });
+
+        // Área de upload - também funciona
+        uploadArea.addEventListener('click', (e) => {
+            // Se clicou no botão, não dispara novamente
+            if (e.target.closest('.upload-btn')) return;
+            fileInput.click();
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        // Input file - PROCESSAMENTO
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFiles(e.target.files);
+            }
+            fileInput.value = '';
+        });
+
+        function handleFiles(fileList) {
+            const validExtensions = ['.mp4', '.avi', '.mov', '.wmv', '.flv', '.mkv', '.m4v', '.3gp', '.webm'];
+
+            let added = 0;
+            for (const file of fileList) {
+                const ext = '.' + file.name.split('.').pop().toLowerCase();
+                if (!validExtensions.includes(ext)) {
+                    showToast(`❌ Formato não suportado: ${file.name}`, 'error');
+                    continue;
+                }
+                if (files.find(f => f.name === file.name && f.size === file.size)) {
+                    showToast(`⚠️ Arquivo já adicionado: ${file.name}`, 'info');
+                    continue;
+                }
+                files.push({
+                    name: file.name,
+                    size: file.size,
+                    file: file,
+                    status: 'pending',
+                    progress: 0
+                });
+                added++;
+            }
+
+            if (added > 0) {
+                renderFileList();
+                showToast(`📁 ${added} arquivo(s) adicionado(s)`, 'success');
+                updateConvertButton();
+            }
+        }
+
+        // =============================================
+        // RENDERIZAR LISTA
+        // =============================================
+        function renderFileList() {
+            if (files.length === 0) {
+                fileList.innerHTML = `
+                    <div style="text-align:center;color:#444;padding:20px;">
+                        <i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:8px;"></i>
+                        Nenhum arquivo selecionado
+                    </div>
+                `;
+                return;
+            }
+
+            fileList.innerHTML = files.map((file, index) => `
+                <div class="file-item" data-index="${index}">
+                    <div class="file-info">
+                        <i class="fas fa-file-video"></i>
+                        <div>
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatSize(file.size)}</div>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <span class="status-badge ${file.status}">
+                            ${getStatusText(file.status)}
+                        </span>
+                        ${file.status === 'converting' ? `
+                            <div class="progress-mini">
+                                <div class="progress-fill-mini" style="width:${file.progress || 0}%"></div>
+                            </div>
+                        ` : ''}
+                        <button class="remove-btn" onclick="removeFile(${index})" ${file.status === 'converting' ? 'disabled' : ''}>
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusText(status) {
+            const map = {
+                'pending': 'Aguardando',
+                'converting': 'Convertendo...',
+                'done': '✅ Concluído',
+                'error': '❌ Erro'
+            };
+            return map[status] || status;
+        }
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+            return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        }
+
+        function removeFile(index) {
+            if (files[index].status === 'converting') {
+                showToast('⚠️ Não é possível remover um arquivo em conversão', 'info');
+                return;
+            }
+            files.splice(index, 1);
+            renderFileList();
+            updateConvertButton();
+            if (files.length === 0) {
+                resultsSection.classList.remove('active');
+            }
+        }
+
+        // =============================================
+        // BOTÃO CONVERTER
+        // =============================================
+        function updateConvertButton() {
+            const hasPending = files.some(f => f.status === 'pending' || f.status === 'error');
+            convertBtn.disabled = !hasPending || isConverting || !ffmpegLoaded;
+            if (files.length === 0) {
+                convertBtn.innerHTML = `
+                    <i class="fas fa-exchange-alt"></i>
+                    Converter para MP3
+                    <span class="badge-premium">🔒 Premium</span>
+                `;
+            } else {
+                const pending = files.filter(f => f.status === 'pending').length;
+                convertBtn.innerHTML = `
+                    <i class="fas fa-exchange-alt"></i>
+                    Converter ${pending} arquivo(s)
+                    <span class="badge-premium">${isPremium ? '✅ Premium' : '🔒 Premium'}</span>
+                `;
+            }
+        }
+
+        // =============================================
+        // CONVERSÃO REAL
+        // =============================================
+        convertBtn.addEventListener('click', async () => {
+            if (isConverting) return;
+            if (!ffmpegLoaded) {
+                showToast('⏳ Aguarde o FFmpeg carregar...', 'info');
+                return;
+            }
+
+            const pendingFiles = files.filter(f => f.status === 'pending');
+            if (pendingFiles.length === 0) {
+                showToast('⚠️ Nenhum arquivo pendente para converter', 'info');
+                return;
+            }
+
+            if (!isPremium && pendingFiles.length > 1) {
+                showToast('🔒 Conversão em lote é Premium! Ative sua assinatura.', 'error');
+                premiumModal.classList.add('open');
+                return;
+            }
+
+            isConverting = true;
+            convertBtn.disabled = true;
+            progressContainer.classList.add('active');
+            resultsSection.classList.remove('active');
+
+            const total = pendingFiles.length;
+            let completed = 0;
+
+            for (let i = 0; i < pendingFiles.length; i++) {
+                const fileIndex = files.indexOf(pendingFiles[i]);
+                const file = files[fileIndex];
+
+                file.status = 'converting';
+                file.progress = 0;
+                renderFileList();
+
+                progressFile.textContent = `Convertendo: ${file.name}`;
+                progressCurrent.textContent = `${i + 1}`;
+                progressTotal.textContent = `${total} arquivos`;
+
+                try {
+                    const data = await file.file.arrayBuffer();
+                    const inputName = `input_${Date.now()}_${i}.${file.name.split('.').pop()}`;
+                    ffmpeg.FS('writeFile', inputName, new Uint8Array(data));
+
+                    const channel = document.getElementById('audioChannel').value;
+                    const bitrate = document.getElementById('bitrate').value;
+                    const sampleRate = document.getElementById('sampleRate').value;
+                    const volume = parseInt(document.getElementById('volume').value) / 100;
+
+                    const outputName = `output_${Date.now()}_${i}.mp3`;
+
+                    let args = ['-i', inputName];
+                    if (channel === 'mono') args.push('-ac', '1');
+                    else args.push('-ac', '2');
+                    args.push('-b:a', `${bitrate}k`);
+                    args.push('-ar', sampleRate);
+                    if (volume !== 1) args.push('-filter:a', `volume=${volume}`);
+                    args.push('-y', outputName);
+
+                    // Atualizar progresso durante a conversão
+                    let lastProgress = 0;
+                    ffmpeg.setProgress(({ ratio }) => {
+                        const progress = Math.round(ratio * 100);
+                        if (progress > lastProgress) {
+                            lastProgress = progress;
+                            file.progress = progress;
+                            renderFileList();
+                            const overallProgress = ((i + (progress / 100)) / total) * 100;
+                            progressFill.style.width = overallProgress + '%';
+                            progressPercent.textContent = Math.round(overallProgress) + '%';
+                        }
+                    });
+
+                    await ffmpeg.run(...args);
+
+                    const outputData = ffmpeg.FS('readFile', outputName);
+                    const blob = new Blob([outputData.buffer], { type: 'audio/mpeg' });
+
+                    const audioName = file.name.replace(/\.[^.]+$/, '.mp3');
+                    convertedFiles.push({
+                        name: audioName,
+                        originalName: file.name,
+                        size: blob.size,
+                        blob: blob,
+                        data: outputData
+                    });
+
+                    ffmpeg.FS('unlink', inputName);
+                    ffmpeg.FS('unlink', outputName);
+
+                    file.status = 'done';
+                    file.progress = 100;
+                    completed++;
+                    showToast(`✅ ${file.name} convertido com sucesso!`, 'success');
+
+                } catch (error) {
+                    console.error('Erro na conversão:', error);
+                    file.status = 'error';
+                    file.progress = 0;
+                    showToast(`❌ Erro ao converter ${file.name}`, 'error');
+                }
+
+                renderFileList();
+                renderResults();
+            }
+
+            isConverting = false;
+            progressContainer.classList.remove('active');
+            progressFill.style.width = '0%';
+            progressPercent.textContent = '0%';
+
+            showToast(`✅ ${completed} arquivo(s) convertido(s) com sucesso!`, 'success');
+            updateConvertButton();
+
+            if (convertedFiles.length > 0) {
+                resultsSection.classList.add('active');
+            }
+        });
+
+        // =============================================
+        // RESULTADOS
+        // =============================================
+        function renderResults() {
+            if (convertedFiles.length === 0) {
+                resultsList.innerHTML = '';
+                return;
+            }
+
+            resultsList.innerHTML = convertedFiles.map((file, index) => `
+                <div class="result-item fade-in">
+                    <div class="result-info">
+                        <i class="fas fa-music"></i>
+                        <div>
+                            <div class="result-name">${file.name}</div>
+                            <div class="result-size">${formatSize(file.size)} • ${file.originalName}</div>
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="downloadResult(${index})">
+                        <i class="fas fa-download"></i> Baixar MP3
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function downloadResult(index) {
+            const file = convertedFiles[index];
+            if (!file) return;
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(file.blob);
+            link.download = file.name;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(`📥 Baixando: ${file.name}`, 'success');
+        }
+
+        // =============================================
+        // LIMPAR
+        // =============================================
+        clearAllBtn.addEventListener('click', () => {
+            if (isConverting) {
+                showToast('⚠️ Aguarde a conversão terminar', 'info');
+                return;
+            }
+            if (files.length === 0 && convertedFiles.length === 0) {
+                showToast('📭 Nada para limpar', 'info');
+                return;
+            }
+            if (confirm('Tem certeza que deseja limpar todos os arquivos?')) {
+                files = [];
+                convertedFiles = [];
+                renderFileList();
+                renderResults();
+                resultsSection.classList.remove('active');
+                updateConvertButton();
+                showToast('🗑️ Tudo limpo!', 'success');
+            }
+        });
+
+        // =============================================
+        // FUNÇÕES GLOBAIS
+        // =============================================
+        window.removeFile = removeFile;
+        window.downloadResult = downloadResult;
+
+        // =============================================
+        // PREMIUM
+        // =============================================
+        premiumBtn.addEventListener('click', () => premiumModal.classList.add('open'));
+        closePremiumModal.addEventListener('click', () => premiumModal.classList.remove('open'));
+        premiumModal.addEventListener('click', (e) => {
+            if (e.target === premiumModal) premiumModal.classList.remove('open');
+        });
+
+        activatePremiumBtn.addEventListener('click', () => {
+            isPremium = true;
+            premiumModal.classList.remove('open');
+            premiumStatus.classList.add('active');
+            premiumStatus.innerHTML = '<i class="fas fa-crown"></i> Premium Ativo';
+            document.querySelector('.badge-premium').textContent = '✅ Premium';
+            document.querySelector('.badge-premium').style.background = 'rgba(76,175,80,0.3)';
+            showToast('🎉 Premium ativado! Todos os recursos liberados.', 'success');
+            updateConvertButton();
+        });
+
+        // =============================================
+        // TOAST
+        // =============================================
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.className = 'toast';
+            if (type) toast.classList.add(type);
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // =============================================
+        // INICIALIZAÇÃO
+        // =============================================
+        loadFFmpeg();
+        updateConvertButton();
+
+        setTimeout(() => {
+            showToast('🎵 MP3 Pro Converter v3.0 carregado!', 'success');
+        }, 1000);
+
+        console.log('🎵 MP3 Pro Converter v3.0');
+        console.log('📁 Clique em "Escolher Arquivos" para selecionar vídeos');
+        console.log('📁 Ou arraste arquivos para a área de upload');
+        console.log('⚡ Conversão REAL com FFmpeg WASM');
+    </script>
+
+</body>
+</html>
